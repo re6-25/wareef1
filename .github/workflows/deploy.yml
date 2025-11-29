@@ -26,8 +26,8 @@ jobs:
 
       - name: Zip project for deployment
         run: |
-          cd wareef/wareef
-          zip -r ../../app.zip .
+          cd wareef
+          zip -r ../app.zip .
 
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3
