@@ -1,0 +1,31 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}تم إرسال رابط التأكيد{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card wareef-card border-0 rounded-3">
+    <div class="card-header wareef-header text-center">
+      <h4>تم إرسال رابط التأكيد</h4>
+    </div>
+    <div class="card-body text-center">
+
+      <p class="mb-3 fs-5">
+        لقد أرسلنا رسالة إلى بريدك الإلكتروني الجديد تحتوي على رابط لتأكيد التغيير.<br>
+        We have sent a message to your new email address with a link to confirm the change.
+      </p>
+
+      <p class="text-muted">
+        يرجى التحقق من صندوق الوارد (Inbox) أو مجلد البريد غير الهام (Spam).<br>
+        Please check your inbox or spam folder.
+      </p>
+
+  <a href="{% url 'accounts:account_settings' %}" class="btn btn-wareef-primary btn-lg mt-3">
+        العودة إلى إعدادات الحساب
+      </a>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="home-page">
+ <section class="section hero-video py-0">
+  <video id="heroVideo" autoplay muted loop playsinline style="width:100%; max-height:500px; object-fit:cover;">
+    <source src="{% static 'videos/wareef.mp4' %}" type="video/mp4">
+    متصفحك لا يدعم عرض الفيديو.
+  </video>
+</section>
+  <section class="section py-5" data-aos="fade-right">
+    <div class="container about-box">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-end" data-aos="fade-up">
+          <h2 class="title text-wareef-green mb-3">من نحن</h2>
+          <p class="text-wareef-purple">
+            أكاديمية تعليمية تسعى لنشر العلم والوعي في أرجاء المجتمع العربي
+            بأسهل الطرق والوسائل وبأقل الأسعار.
+          </p>
+        </div>
+        <div class="col-md-6 text-center" data-aos="zoom-in">
+          <img src="{% static 'images/w.png' %}" alt="Wareef" class="img-fluid" style="max-width:250px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section bg-wareef-gray py-5" data-aos="fade-left">
+    <div class="container principle-box">
+      <div class="row align-items-center flex-row-reverse">
+        <div class="col-md-6 text-end" data-aos="fade-up">
+          <h2 class="title text-wareef-green mb-3">مبدؤنا</h2>
+          <p class="text-wareef-purple">
+            خذ لتعطي ففي العطاء لذة تفوق لذة الأخذ<br>
+            ونحن نطمح بأن تصبح حياتكم مليئة بالكثير من الحياة.
+          </p>
+        </div>
+        <div class="col-md-6 text-center" data-aos="zoom-in">
+          <img src="{% static 'images/hand_plant.png' %}" alt="مبدؤنا" class="img-fluid" style="max-width:220px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="section py-5" data-aos="fade-right">
+    <div class="container goal-box">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-end" data-aos="fade-up">
+          <h2 class="title text-wareef-green mb-3">هدفنا</h2>
+          <p class="text-wareef-purple">
+            تطوير المجتمع العربي بشكل عام واليمني بشكل خاص<br>
+            بأبسط الطرق والوسائل المتاحة.
+          </p>
+        </div>
+        <div class="col-md-6 text-center" data-aos="zoom-in">
+          <img src="{% static 'images/tree_books.png' %}" alt="هدفنا" class="img-fluid" style="max-width:220px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section bg-wareef-gray py-5" data-aos="fade-left">
+    <div class="container vision-box">
+      <div class="row align-items-center flex-row-reverse">
+        <div class="col-md-6 text-end" data-aos="fade-up">
+          <h2 class="title text-wareef-green mb-3">رؤيتنا</h2>
+          <p class="text-wareef-purple">
+            نشر التعليم في الوطن العربي عامة<br>
+            وفي <strong>اليمن خاصة</strong>.
+          </p>
+        </div>
+        <div class="col-md-6 text-center" data-aos="zoom-in">
+          <img src="{% static 'images/globe.png' %}" alt="رؤيتنا" class="img-fluid" style="max-width:220px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section py-5" data-aos="fade-up">
+    <div class="container text-center">
+      <h2 class="title text-wareef-green mb-5">الفئة المستهدفة</h2>
+      <div class="row">
+        <div class="col-md-4 target-box" data-aos="zoom-in">
+          <img src="{% static 'images/Fm.png' %}" alt="نساء" class="img-fluid mb-2" style="max-width:120px;">
+          <h3 class="text-wareef-green">70%</h3>
+          <p class="text-wareef-purple">نساء</p>
+        </div>
+        <div class="col-md-4 target-box" data-aos="zoom-in">
+          <img src="{% static 'images/man.png' %}" alt="شباب" class="img-fluid mb-2" style="max-width:120px;">
+          <h3 class="text-wareef-green">20%</h3>
+          <p class="text-wareef-purple">شباب</p>
+        </div>
+        <div class="col-md-4 target-box" data-aos="zoom-in">
+          <img src="{% static 'images/chid.png' %}" alt="أطفال" class="img-fluid mb-2" style="max-width:120px;">
+          <h3 class="text-wareef-green">10%</h3>
+          <p class="text-wareef-purple">أطفال</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="section bg-wareef-gray py-5" data-aos="fade-up">
+    <div class="container text-center">
+      <h2 class="title text-wareef-green mb-5">نشاطاتنا</h2>
+      <div class="row">
+        <div class="col-md-4 mb-3 activities-box" data-aos="zoom-in">
+          <img src="{% static 'images/1.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>تغذية بصرية (تصميم وفنون)</p>
+        </div>
+        <div class="col-md-4 mb-3 activities-box" data-aos="zoom-in">
+          <img src="{% static 'images/2.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>دورات أونلاين</p>
+        </div>
+        <div class="col-md-4 mb-3 activities-box" data-aos="zoom-in">
+          <img src="{% static 'images/3.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>دروس مجانية</p>
+        </div>
+        <div class="col-md-4 mb-3 activities-box" data-aos="zoom-in">
+          <img src="{% static 'images/4.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>أمسيات مع ملهمات يمنيات</p>
+        </div>
+        <div class="col-md-4 mb-3 activities-box" data-aos="zoom-in">
+          <img src="{% static 'images/5.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>مجموعات وريف على الواتساب</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="section py-5" data-aos="fade-up">
+    <div class="courses-hero">
+      <img src="{% static 'images/wareef.png' %}" alt="دوراتنا" class="hero-img">
+      <h2 class="title">دوراتنا</h2>
+    </div>
+  </section>
+
+
+
+  <section class="section bg-wareef-gray py-5" data-aos="fade-up">
+    <div class="container text-center">
+      <h2 class="title text-wareef-green mb-5">مميزاتنا</h2>
+      <div class="row">
+        <div class="col-md-4 mb-3 features-box" data-aos="flip-left">
+          <img src="{% static 'images/6.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>مديرات ماهرات بخبرة</p>
+        </div>
+
+        <div class="col-md-4 mb-3 features-box" data-aos="flip-left">
+          <img src="{% static 'images/47.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>سهولة الدراسة أونلاين بأسعار رمزية</p>
+        </div>
+
+        <div class="col-md-4 mb-3 features-box" data-aos="flip-left">
+          <img src="{% static 'images/7.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>ملتقى للمبدعات وتبادل الخبرات</p>
+        </div>
+
+        <div class="col-md-6 mb-3 mx-auto features-box" data-aos="flip-left">
+          <img src="{% static 'images/8.png' %}" class="img-fluid mb-2" style="max-width:120px;">
+          <p>الحصول على وظائف بحسب المجال</p>
+        </div>
+
+      </div>
+  </section>
+
+</div>
+{% endblock %}

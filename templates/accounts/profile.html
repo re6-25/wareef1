@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+
+  <div class="card wareef-card border-0 rounded-3 shadow-sm">
+    <div class="card-header text-center wareef-header">
+      <h4>الملف الشخصي</h4>
+    </div>
+    <div class="card-body text-center">
+
+      {% if user.profile_image %}
+        <img src="{{ user.profile_image.url }}" alt="صورة الملف الشخصي" width="150" class="rounded-circle border mb-3">
+      {% endif %}
+
+      <h5>{{ user.full_name }}</h5>
+      <p class="text-muted">{{ user.email }}</p>
+
+      {% if user.governorate %}
+        <p><b>المحافظة:</b> {{ user.get_governorate_display }}</p>
+      {% endif %}
+
+      {% if user.bio %}
+        <p><b>نبذة:</b> {{ user.bio }}</p>
+      {% endif %}
+
+      <a href="{% url 'accounts:profile_edit' %}" class="btn btn-wareef-primary btn-sm">تعديل الملف الشخصي</a>
+      <a href="{% url 'accounts:my_portfolio' %}" class="btn btn-success btn-sm">عرض البورتفوليو</a>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <h5 class="mb-3">مشاريعي</h5>
+    {% if user.projects.exists %}
+      <ul class="list-group">
+        {% for project in user.projects.all %}
+          <li class="list-group-item">
+            <a href="{% url 'projects:project_detail' project.id %}">{{ project.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">لا توجد مشاريع</p>
+    {% endif %}
+  </div>
+
+  <div class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="mb-0">أعمالي السابقة</h5>
+      <a href="{% url 'accounts:add_work' %}" class="btn btn-sm btn-success">إضافة عمل</a>
+    </div>
+    {% if user.works.exists %}
+      <div class="row">
+        {% for work in user.works.all %}
+          <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+              {% if work.image %}
+                <img src="{{ work.image.url }}" class="card-img-top" alt="{{ work.title }}">
+              {% endif %}
+              <div class="card-body">
+                <h6>{{ work.title }}</h6>
+                <p class="text-muted small">{{ work.description|truncatewords:20 }}</p>
+                <div class="mt-2">
+                  <a href="{% url 'accounts:edit_work' work.id %}" class="btn btn-sm btn-outline-primary">تعديل</a>
+                  <a href="{% url 'accounts:delete_work' work.id %}" class="btn btn-sm btn-outline-danger">حذف</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">لا توجد أعمال سابقة</p>
+    {% endif %}
+  </div>
+
+  <div class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="mb-0">شهاداتي</h5>
+      <a href="{% url 'accounts:add_certificate' %}" class="btn btn-sm btn-success">إضافة شهادة</a>
+    </div>
+    {% if user.certificates.exists %}
+      <div class="row">
+        {% for cert in user.certificates.all %}
+          <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+              <h6>{{ cert.title }}</h6>
+              <p><strong>الجهة:</strong> {{ cert.issuer }}</p>
+              <p><small class="text-muted">تاريخ الإصدار: {{ cert.issued_at }}</small></p>
+              <div class="d-flex justify-content-between">
+                {% if cert.file %}
+                  <a href="{{ cert.file.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">عرض</a>
+                {% endif %}
+                <a href="{% url 'accounts:edit_certificate' cert.id %}" class="btn btn-sm btn-outline-primary">تعديل</a>
+                <a href="{% url 'accounts:delete_certificate' cert.id %}" class="btn btn-sm btn-outline-danger">حذف</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted">لا توجد شهادات</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card wareef-card shadow-sm border-0">
+    <div class="card-header wareef-header text-white">
+      <h4 class="mb-0">{{ course.title }}</h4>
+    </div>
+    <div class="card-body">
+
+      <p class="fs-5">{{ course.description }}</p>
+
+      <p>
+        <b>المدربة:</b>
+        <span class="text-wareef-purple">{{ course.instructor.full_name }}</span>
+      </p>
+
+      {% if course.start_date %}
+      <p><b>تاريخ البداية:</b> {{ course.start_date }}</p>
+      {% endif %}
+
+      {% if course.end_date %}
+      <p><b>تاريخ النهاية:</b> {{ course.end_date }}</p>
+      {% endif %}
+
+      {% if user.is_authenticated %}
+      {% if enrolled %}
+      <div class="alert alert-success">أنت مسجل بالفعل في هذه الدورة</div>
+      {% else %}
+      <a href="{% url 'courses:enroll_course' course.id %}" class="btn btn-wareef-primary">تسجيل في الدورة</a>
+      {% endif %}
+      {% else %}
+      <div class="alert alert-info">سجل الدخول للتسجيل في الدورة</div>
+      {% endif %}
+
+      <hr>
+      <h5>الدروس</h5>
+      <ul class="list-group">
+        {% for lesson in lessons %}
+        <li class="list-group-item">
+          <b>{{ lesson.title }}</b>
+          <p class="mb-0">{{ lesson.content|truncatechars:150 }}</p>
+          {% if lesson.video_url %}
+          <a href="{{ lesson.video_url }}" target="_blank" class="btn btn-sm btn-outline-wareef mt-2">مشاهدة الفيديو</a>
+          {% endif %}
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">لا توجد دروس مضافة لهذه الدورة</li>
+        {% endfor %}
+      </ul>
+<hr>
+<h5>حقائب الدورة</h5>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <span class="text-muted">عدد الحقائب: {{ kits|length }}</span>
+  {% if user.is_authenticated and user.role in "admin supervisor" %}
+    <a href="{% url 'kits:add_kit' %}" class="btn btn-sm btn-wareef-primary">
+      <i class="fas fa-plus"></i> إضافة حقيبة جديدة
+    </a>
+  {% endif %}
+</div>
+
+<div class="row">
+  {% for kit in kits %}
+  <div class="col-md-4">
+    <div class="card mb-3 shadow-sm h-100 text-center">
+      {% if kit.image %}
+        <img src="{{ kit.image.url }}" class="card-img-top img-fluid rounded" alt="{{ kit.name }}">
+      {% endif %}
+      <div class="card-body">
+        <h6 class="card-title">{{ kit.name }}</h6>
+        <p class="card-text">{{ kit.description|truncatechars:100 }}</p>
+        <p><b>السعر:</b> {{ kit.price }} $</p>
+        <a href="{% url 'kits:kit_detail' kit.id %}" class="btn btn-sm btn-outline-wareef">تفاصيل الحقيبة</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">لا توجد حقائب مضافة لهذه الدورة</p>
+  {% endfor %}
+</div>
+
+
+      <div class="row">
+        {% for kit in kits %}
+        <div class="col-md-4">
+          <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title">{{ kit.name }}</h6>
+              <p class="card-text">{{ kit.description|truncatechars:100 }}</p>
+              <p><b>السعر:</b> {{ kit.price }} $</p>
+              {% if user.is_authenticated %}
+              <a href="{% url 'kits:kit_detail' kit.id %}" class="btn btn-sm btn-outline-wareef">تفاصيل الحقيبة</a>
+              <a href="{% url 'kits:add_to_cart' kit.id %}" class="btn btn-sm btn-wareef-primary">إضافة للسلة</a>
+              {% else %}
+              <div class="alert alert-info">سجل الدخول لطلب الحقيبة</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">لا توجد حقائب مضافة لهذه الدورة</p>
+        {% endfor %}
+      </div>
+
+
+      <hr>
+      <h5>مخرجات الدورة</h5>
+      {% if outcomes %}
+      <div id="courseOutcomesCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          {% for outcome in outcomes %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <img src="{{ outcome.image.url }}" class="d-block w-100 rounded" alt="مخرج الدورة">
+            {% if outcome.caption %}
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+              <p>{{ outcome.caption }}</p>
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#courseOutcomesCarousel"
+          data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#courseOutcomesCarousel"
+          data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+      {% else %}
+      <p class="text-muted">لا توجد مخرجات مضافة لهذه الدورة</p>
+      {% endif %}
+
+
+    </div>
+  </div>
+</div>
+{% endblock %}

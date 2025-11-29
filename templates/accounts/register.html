@@ -1,0 +1,73 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}تسجيل حساب جديد{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card wareef-card border-0 rounded-3">
+    <div class="card-header wareef-header text-center">
+      <h4>تسجيل حساب جديد</h4>
+    </div>
+    <div class="card-body">
+
+      {% if form.errors %}
+        <div class="alert alert-danger text-center">
+          يرجى التحقق من الحقول المدخلة
+        </div>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="id_full_name" class="form-label">الاسم الكامل</label>
+          {{ form.full_name }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_email" class="form-label">البريد الإلكتروني</label>
+          {{ form.email }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_governorate" class="form-label">المحافظة</label>
+          {{ form.governorate }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_bio" class="form-label">النبذة التعريفية</label>
+          {{ form.bio }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_profile_image" class="form-label">صورة البروفايل (اختياري)</label>
+          {{ form.profile_image }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_password1" class="form-label">كلمة المرور</label>
+          {{ form.password1 }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_password2" class="form-label">تأكيد كلمة المرور</label>
+          {{ form.password2 }}
+        </div>
+
+        <button type="submit" class="btn btn-wareef-primary w-100">إنشاء الحساب</button>
+      </form>
+
+      <hr>
+
+      <div class="text-center">
+        <p>
+          لديك حساب بالفعل؟
+          <a href="{% url 'accounts:login' %}" class="link-wareef">تسجيل الدخول</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

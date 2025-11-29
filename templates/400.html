@@ -1,0 +1,11 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}⚠️ خطأ 400 | Bad Request{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+  <h1 class="display-3 text-warning">400</h1>
+  <p class="lead">الطلب غير صالح. تأكد من صحة الرابط أو البيانات المدخلة.</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">🏠 العودة إلى الرئيسية</a>
+</div>
+{% endblock %}

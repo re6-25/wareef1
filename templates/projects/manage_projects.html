@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card wareef-card shadow-sm border-0">
+    <div class="card-header wareef-header text-white">إدارة المشاريع</div>
+    <div class="card-body">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>العنوان</th>
+            <th>صاحبة المشروع</th>
+            <th>التصنيف</th>
+            <th>المحافظة</th>
+            <th>التاريخ</th>
+            <th class="text-center">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for project in projects %}
+          <tr>
+            <td>
+              <a href="{% url 'projects:project_detail' project.id %}" target="_blank" class="link-wareef">
+                {{ project.title }}
+              </a>
+            </td>
+            <td>{{ project.owner.full_name }}</td>
+            <td>{{ project.category }}</td>
+            <td>{{ project.governorate|default:"-" }}</td>
+            <td>{{ project.created_at|date:"Y-m-d H:i" }}</td>
+            <td class="d-flex gap-2 justify-content-center">
+              <form method="post" action="{% url 'projects:approve_project' project.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm">قبول</button>
+              </form>
+
+              <form method="post" action="{% url 'projects:reject_project' project.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">رفض</button>
+              </form>
+
+              {% if request.user.role == "admin" %}
+              <form method="post" action="{% url 'projects:delete_project' project.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm"
+                  onclick="return confirm('هل أنت متأكدة من حذف هذا المشروع؟');">
+                  🗑 حذف
+                </button>
+              </form>
+              {% endif %}
+            </td>
+
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted">
+              لا توجد مشاريع قيد المراجعة
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

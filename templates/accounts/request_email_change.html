@@ -1,0 +1,37 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}تغيير البريد الإلكتروني{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card wareef-card border-0 rounded-3">
+    <div class="card-header wareef-header text-center">
+      <h4>تغيير البريد الإلكتروني</h4>
+    </div>
+    <div class="card-body">
+
+      <p class="text-center mb-4 fs-5">
+        أدخل بريدك الإلكتروني الجديد. سيتم إرسال رابط إلى البريد الجديد لتأكيد عملية التغيير.<br>
+        Enter your new email address. A confirmation link will be sent to the new email.
+      </p>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="id_new_email" class="form-label">البريد الإلكتروني الجديد</label>
+          {{ form.new_email }}
+        </div>
+        <button type="submit" class="btn btn-wareef-primary w-100">إرسال رابط التأكيد</button>
+      </form>
+
+      <hr>
+
+      <div class="text-center">
+  <a href="{% url 'accounts:account_settings' %}" class="btn btn-outline-secondary">العودة إلى الإعدادات</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+مرحباً {{ user.full_name }}
+
+لقد طلبت تغيير بريدك الإلكتروني.
+
+اضغط على الرابط التالي لتأكيد التغيير:
+{{ scheme }}://{{ domain }}{% url 'email_change_confirmed' %}?email={{ new_email }}&uidb64={{ uidb64 }}&token={{ token }}
+
+إذا لم تطلب هذا التغيير تجاهل هذه الرسالة.

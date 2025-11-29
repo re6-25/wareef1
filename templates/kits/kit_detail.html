@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header wareef-header text-white">
+      <h4 class="mb-0">{{ kit.name }}</h4>
+    </div>
+    <div class="card-body">
+
+      <!-- السلايدر -->
+      {% if kit.images.all %}
+      <div id="kitImagesCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          {% if kit.image %}
+          <div class="carousel-item active">
+            <img src="{{ kit.image.url }}" class="d-block w-100 rounded" alt="{{ kit.name }}">
+          </div>
+          {% endif %}
+          {% for img in kit.images.all %}
+          <div class="carousel-item {% if not kit.image and forloop.first %}active{% endif %}">
+            <img src="{{ img.image.url }}" class="d-block w-100 rounded" alt="{{ img.caption }}">
+            {% if img.caption %}
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+              <p>{{ img.caption }}</p>
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#kitImagesCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#kitImagesCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+      {% endif %}
+
+      <p class="mt-3 fs-5">{{ kit.description }}</p>
+      <p><b>السعر:</b> {{ kit.price }} $</p>
+      <p><b>الدورة المرتبطة:</b> {{ kit.course.title }}</p>
+
+      <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'kits:add_to_cart' kit.id %}" class="btn btn-wareef-primary">
+          <i class="fas fa-shopping-cart"></i> إضافة للسلة
+        </a>
+        <a href="{% url 'courses:course_detail' kit.course.id %}" class="btn btn-secondary">
+          <i class="fas fa-arrow-right"></i> رجوع للدورة
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

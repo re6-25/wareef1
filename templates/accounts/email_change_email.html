@@ -1,0 +1,12 @@
+<p>مرحباً {{ user.full_name }}</p>
+<p>لقد طلبت تغيير بريدك الإلكتروني.</p>
+<p>
+  اضغط على الزر التالي لتأكيد التغيير:
+</p>
+<p>
+  <a href="{{ scheme }}://{{ domain }}{% url 'accounts:email_change_confirmed' %}?email={{ new_email }}&uidb64={{ uidb64 }}&token={{ token }}"
+     style="display:inline-block; padding: 10px 20px; background-color:#5E2C4B; color:#FFFFFF; text-decoration:none; border-radius:6px; font-weight:bold;">
+    تأكيد البريد الجديد
+  </a>
+</p>
+<p>إذا لم تطلب هذا التغيير، يمكنك تجاهل هذه الرسالة بأمان.</p>

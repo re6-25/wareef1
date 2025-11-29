@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">سلة المشتريات</h2>
+  {% if cart.items.all %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>الحقيبة</th>
+          <th>الكمية</th>
+          <th>السعر</th>
+          <th>الإجمالي</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart.items.all %}
+        <tr>
+          <td>{{ item.kit.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.kit.price }} $</td>
+          <td>{{ item.total_price }} $</td>
+          <td>
+            <a href="{% url 'kits:remove_from_cart' item.id %}" class="btn btn-danger btn-sm">حذف</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <h4 class="mt-3">المجموع: {{ cart.total_price }} $</h4>
+    <a href="{% url 'kits:checkout' %}" class="btn btn-success">تأكيد الطلب</a>
+  {% else %}
+    <p>سلتك فارغة حالياً.</p>
+  {% endif %}
+</div>
+{% endblock %}

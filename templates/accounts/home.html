@@ -1,0 +1,42 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}الصفحة الرئيسية{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+
+  <h1 class="mb-4 text-wareef-purple">مرحبًا بكم في منصة وريف</h1>
+  <p class="lead text-muted">
+    منصة أكاديمية لعرض مشاريع الطالبات (الوريفات) وإبراز إنجازاتهن التعليمية والمهنية.
+  </p>
+
+  <div class="mt-4">
+    {% if not request.user.is_authenticated %}
+  <a href="{% url 'accounts:register' %}" class="btn btn-wareef-primary btn-lg m-2">
+        تسجيل حساب جديد
+      </a>
+  <a href="{% url 'accounts:login' %}" class="btn btn-wareef-secondary btn-lg m-2">
+        تسجيل الدخول
+      </a>
+    {% else %}
+  <a href="{% url 'accounts:profile' %}" class="btn btn-wareef-secondary btn-lg m-2">
+        بروفايلي
+      </a>
+  <a href="{% url 'accounts:account_settings' %}" class="btn btn-wareef-primary btn-lg m-2">
+        الإعدادات
+      </a>
+      <a href="{% url 'projects:project_list' %}" class="btn btn-outline-wareef btn-lg m-2">
+        تصفح المشاريع
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="mt-5">
+    <img src="{% static 'images/wareef_banner.png' %}" 
+         alt="Wareef Academy Banner" 
+         class="img-fluid rounded shadow-lg">
+  </div>
+
+</div>
+{% endblock %}

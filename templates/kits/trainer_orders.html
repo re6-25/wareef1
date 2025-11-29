@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">طلبات الحقائب الخاصة بك</h2>
+  {% if orders %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>الطالبة</th>
+          <th>البريد</th>
+          <th>الحقيبة</th>
+          <th>تاريخ الطلب</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.student.get_full_name }}</td>
+          <td>{{ order.student.email }}</td>
+          <td>{{ order.kit.name }}</td>
+          <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>لا توجد طلبات حتى الآن.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">الحقائب التدريبية</h2>
+  <div class="row">
+    {% for kit in kits %}
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title">{{ kit.name }}</h5>
+            <p class="card-text">{{ kit.description }}</p>
+            <p><strong>السعر:</strong> {{ kit.price }} $</p>
+            <a href="{% url 'kits:add_to_cart' kit.id %}" class="btn btn-primary">إضافة للسلة</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>لا توجد حقائب متاحة حالياً.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

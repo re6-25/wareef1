@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>إشعاراتك</h2>
+<ul class="list-group">
+  {% for n in notifications %}
+  <li class="list-group-item d-flex justify-content-between {% if not n.is_read %}fw-bold{% endif %}">
+    <span>{{ n.message }} <small class="text-muted">({{ n.created_at|date:"Y-m-d H:i" }})</small></span>
+    {% if not n.is_read %}
+      <a href="{% url 'notifications:mark_as_read' n.id %}" class="btn btn-sm btn-outline-primary">تعليم كمقروء</a>
+    {% endif %}
+  </li>
+  {% empty %}
+  <li class="list-group-item">لا توجد إشعارات جديدة</li>
+  {% endfor %}
+</ul>
+{% endblock %}

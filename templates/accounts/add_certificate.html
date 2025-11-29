@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card wareef-card shadow-sm border-0">
+    <div class="card-header wareef-header text-white">
+      <h4 class="mb-0">إضافة شهادة جديدة</h4>
+    </div>
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-bold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-wareef-primary">حفظ</button>
+          <a href="{% url 'accounts:my_portfolio' %}" class="btn btn-outline-wareef">رجوع</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+    

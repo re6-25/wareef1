@@ -1,0 +1,58 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}تعديل الملف الشخصي{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card wareef-card border-0 rounded-3">
+    <div class="card-header wareef-header text-center">
+      <h4>تعديل الملف الشخصي</h4>
+    </div>
+    <div class="card-body">
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.errors %}
+          <div class="alert alert-danger text-center">
+            يرجى مراجعة الحقول المدخلة
+          </div>
+        {% endif %}
+
+        <div class="mb-3">
+          <label for="id_full_name" class="form-label">الاسم الكامل</label>
+          {{ form.full_name }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_governorate" class="form-label">المحافظة</label>
+          {{ form.governorate }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_bio" class="form-label">النبذة التعريفية</label>
+          {{ form.bio }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_profile_image" class="form-label">صورة البروفايل</label><br>
+          {% if user.profile_image %}
+            <img src="{{ user.profile_image.url }}" alt="Profile Image" class="rounded-circle mb-2" width="120">
+          {% endif %}
+          {{ form.profile_image }}
+        </div>
+
+        <button type="submit" class="btn btn-wareef-primary w-100">حفظ التغييرات</button>
+      </form>
+
+      <hr>
+
+      <div class="text-center">
+        <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary">العودة للبروفايل</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

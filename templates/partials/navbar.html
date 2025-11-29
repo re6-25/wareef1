@@ -1,0 +1,88 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg shadow-sm" style="background: var(--wareef-purple);" dir="rtl">
+  <div class="container">
+
+
+    <a class="navbar-brand d-flex align-items-center text-white fw-bold" href="{% url 'home' %}">
+      <img src="{% static 'images/favicon.ico' %}" alt="شعار وريف" width="40" height="40"
+        class="ms-2 rounded-circle border">
+      <span>أكاديمية وريف التعليمية</span>
+    </a>
+
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 text-end">
+        <li class="nav-item">
+          <a class="nav-link text-white fw-semibold" href="{% url 'home' %}">الرئيسية</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white fw-semibold" href="{% url 'projects:project_list' %}">المشاريع</a>
+        </li>
+        {% if request.user.is_authenticated and request.user.is_superuser %}
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'projects:manage_projects' %}">
+            قبول المشاريع
+          </a>
+        </li>
+        {% endif %}
+        {% if request.user.is_authenticated and request.user.is_superuser %}
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'admin:index' %}">
+            لوحة التحكم
+          </a>
+
+        </li>
+        {% endif %}
+
+        <li class="nav-item">
+          <a class="nav-link text-white fw-semibold" href="{% url 'courses:course_list' %}">الدورات</a>
+        </li>
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link text-white fw-semibold" href="{% url 'accounts:wareefat_list' %}">
+            حسابات الوريفات
+          </a>
+        </li>
+        {% endif %}
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link text-white fw-semibold" href="{% url 'courses:my_courses' %}">دوراتي</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" role="button" data-bs-toggle="dropdown">
+            {{ user.full_name }}
+          </a>
+          <ul class="dropdown-menu shadow-sm">
+            <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">الملف الشخصي</a></li>
+            <li><a class="dropdown-item" href="{% url 'notifications:notification_list' %}">
+                إشعارات ({{ unread_notifications }})
+              </a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item text-danger">تسجيل الخروج</button>
+              </form>
+            </li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="btn btn-sm btn-light fw-semibold px-3 ms-2" href="{% url 'accounts:login' %}">تسجيل الدخول</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-sm btn-wareef-primary fw-semibold px-3" href="{% url 'accounts:register' %}">إنشاء حساب</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

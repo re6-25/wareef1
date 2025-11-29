@@ -1,0 +1,70 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}إعدادات الحساب{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card wareef-card border-0 rounded-3 shadow-sm">
+    <div class="card-header text-center wareef-header">
+      <h4>إعدادات الحساب</h4>
+    </div>
+    <div class="card-body">
+
+      
+      <h5 class="mb-3 text-wareef-purple">الملف الشخصي</h5>
+      <p><strong>الاسم:</strong> {{ user.full_name }}</p>
+      <p><strong>البريد الإلكتروني:</strong> {{ user.email }}</p>
+      {% if user.profile_image %}
+        <p>
+          <img src="{{ user.profile_image.url }}" alt="صورة الملف الشخصي" width="120" class="rounded-circle border">
+        </p>
+      {% endif %}
+  <a href="{% url 'accounts:profile_edit' %}" class="btn btn-wareef-primary btn-sm">
+        تعديل الملف الشخصي
+      </a>
+
+      <hr>
+
+      
+      <h5 class="mb-3 text-wareef-purple">كلمة المرور</h5>
+  <a href="{% url 'accounts:password_change' %}" class="btn btn-wareef-secondary btn-sm">
+        تغيير كلمة المرور
+      </a>
+
+      <hr>
+
+      
+      <h5 class="mb-3 text-wareef-purple">البريد الإلكتروني</h5>
+  <a href="{% url 'accounts:request_email_change' %}" class="btn btn-wareef-secondary btn-sm">
+        تغيير البريد الإلكتروني
+      </a>
+
+      <hr>
+
+      
+      {% if not user.is_active %}
+        <h5 class="mb-3 text-wareef-purple">تفعيل الحساب</h5>
+  <form method="post" action="{% url 'accounts:resend_activation' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-wareef-primary btn-sm">
+            إعادة إرسال رابط التفعيل
+          </button>
+        </form>
+        <hr>
+      {% endif %}
+
+  
+<h5 class="mb-3 text-wareef-purple">تسجيل الخروج</h5>
+<form method="post" action="{% url 'accounts:logout' %}">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-wareef-primary btn-sm">
+    تسجيل الخروج
+  </button>
+</form>
+
+
+    </div>
+  </div>
+</div>
+{% endblock %}

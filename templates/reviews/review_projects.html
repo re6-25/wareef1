@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>المشاريع بانتظار المراجعة</h2>
+<table class="table">
+  <tr>
+    <th>اسم المشروع</th>
+    <th>صاحبة المشروع</th>
+    <th>الوصف</th>
+    <th>إجراءات</th>
+  </tr>
+  {% for project in projects %}
+  <tr>
+    <td>{{ project.title }}</td>
+    <td>{{ project.owner.full_name }}</td>
+    <td>{{ project.description|truncatechars:50 }}</td>
+    <td>
+      <form method="post" action="{% url 'projects:approve_project' project.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success btn-sm">قبول</button>
+      </form>
+      <form method="post" action="{% url 'projects:reject_project' project.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-sm">رفض</button>
+      </form>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">لا توجد مشاريع للمراجعة</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card wareef-card shadow-sm border-0">
+    <div class="card-header wareef-header text-white">
+      <h4 class="mb-0">{{ project.title }}</h4>
+    </div>
+    <div class="card-body">
+
+      <p class="fs-5">{{ project.description }}</p>
+
+      <p>
+        <b>التصنيف:</b>
+        <span class="badge bg-wareef-green">{{ project.category }}</span>
+      </p>
+
+      <p>
+        <b>المحافظة:</b>
+        {% if project.governorate %}
+        <span class="badge bg-wareef-brown">{{ project.governorate }}</span>
+        {% else %}
+        <span class="text-muted">غير محددة</span>
+        {% endif %}
+      </p>
+
+      <p>
+        <b>صاحبة المشروع:</b>
+        <span class="text-wareef-purple">{{ project.owner.full_name }}</span>
+      </p>
+
+      <p>
+        <b>تاريخ الإضافة:</b>
+        <span class="text-muted">{{ project.created_at|date:"Y-m-d H:i" }}</span>
+      </p>
+
+      <hr>
+
+      <h5 class="mb-3">صور المشروع</h5>
+      <div class="row">
+        {% for img in project.images.all %}
+        <div class="col-md-3 col-6 mb-3">
+          <img src="{{ img.image.url }}" class="img-fluid rounded-3 shadow-sm border">
+        </div>
+        {% empty %}
+        <p class="text-muted">لا توجد صور مرفوعة.</p>
+        {% endfor %}
+      </div>
+
+      <hr>
+
+      <h5>المراجعات</h5>
+      {% for review in project.reviews.all %}
+      <div class="mb-2">
+        <b>{{ review.user.full_name }}</b> ⭐ {{ review.rating }}
+        <p class="mb-0">{{ review.comment }}</p>
+        <small class="text-muted">{{ review.created_at|date:"Y-m-d H:i" }}</small>
+      </div>
+      {% empty %}
+      <p class="text-muted">لا توجد مراجعات بعد.</p>
+      {% endfor %}
+
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'reviews:add_review' project.id %}">
+        {% csrf_token %}
+        <div class="mb-2">
+          <label>التقييم:</label>
+          <select name="rating" class="form-select">
+            {% for i in "12345" %}
+            <option value="{{ i }}">{{ i }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-2">
+          <label>تعليق:</label>
+          <textarea name="comment" class="form-control" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-wareef-primary">إضافة مراجعة</button>
+      </form>
+      {% endif %}
+
+      {% if request.user.role == "admin" %}
+      <form method="post" action="{% url 'projects:delete_project' project.id %}" class="mt-3">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-danger"
+                onclick="return confirm('هل أنت متأكدة من حذف هذا المشروع؟');">
+          🗑 حذف المشروع
+        </button>
+      </form>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

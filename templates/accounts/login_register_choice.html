@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>منصة وريف | دخول / تسجيل</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/wareef-theme.css' %}">
+  <style>
+    body {
+      background: #f9f9f9;
+      font-family: "Cairo", sans-serif;
+      text-align: center;
+    }
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .circle-logo {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--wareef-green);
+      margin-bottom: 40px;
+      cursor: pointer;
+    }
+    .circle-logo .half {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      top: 0;
+      transition: all 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+    .circle-logo .left {
+      left: 0;
+      border-right: 2px solid var(--wareef-green);
+    }
+    .circle-logo .right {
+      right: 0;
+      border-left: 2px solid var(--wareef-green);
+    }
+    .circle-logo img {
+      width: 90%;
+      object-fit: contain;
+    }
+    .form-wrapper {
+      max-width: 400px;
+      width: 100%;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: all 0.6s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      display: none;
+    }
+    .form-wrapper.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    
+    
+    <div class="circle-logo" id="circleLogo">
+      <div class="half left" id="leftHalf">
+        <img src="{% static 'images/Wareef-logo.png' %}" alt="Wareef Logo">
+      </div>
+      <div class="half right" id="rightHalf">
+        <img src="{% static 'images/Wareef-logo.png' %}" alt="Wareef Logo">
+      </div>
+    </div>
+
+    
+    <div class="form-wrapper" id="loginForm">
+      <h3 class="mb-3">تسجيل الدخول</h3>
+  <form method="post" action="{% url 'accounts:login' %}">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="البريد الإلكتروني" class="form-control mb-2" required>
+        <input type="password" name="password" placeholder="كلمة المرور" class="form-control mb-2" required>
+        <button type="submit" class="btn btn-wareef-primary w-100">دخول</button>
+      </form>
+      <div class="mt-2">
+  <a href="{% url 'accounts:password_reset' %}" class="text-muted small">هل نسيت كلمة المرور؟</a>
+      </div>
+    </div>
+
+    
+    <div class="form-wrapper" id="registerForm">
+      <h3 class="mb-3">إنشاء حساب</h3>
+  <form method="post" action="{% url 'accounts:register' %}">
+        {% csrf_token %}
+        <input type="text" name="full_name" placeholder="الاسم الكامل" class="form-control mb-2" required>
+        <input type="email" name="email" placeholder="البريد الإلكتروني" class="form-control mb-2" required>
+        <input type="password" name="password1" placeholder="كلمة المرور" class="form-control mb-2" required>
+        <input type="password" name="password2" placeholder="تأكيد كلمة المرور" class="form-control mb-2" required>
+        <button type="submit" class="btn btn-wareef-secondary w-100">تسجيل</button>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    const leftHalf = document.getElementById("leftHalf");
+    const rightHalf = document.getElementById("rightHalf");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    rightHalf.addEventListener("click", () => {
+      registerForm.classList.remove("active");
+      loginForm.classList.add("active");
+    });
+
+    leftHalf.addEventListener("click", () => {
+      loginForm.classList.remove("active");
+      registerForm.classList.add("active");
+    });
+  </script>
+</body>
+</html>

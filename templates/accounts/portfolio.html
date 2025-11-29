@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} بورتفوليو | Portfolio{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h3 class="mb-4"> بورتفوليو {{ user.full_name }}</h3>
+
+  <h5 class="text-primary">الأعمال السابقة</h5>
+  <div class="row">
+    {% for work in works %}
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+          {% if work.image %}
+            <img src="{{ work.image.url }}" class="card-img-top" alt="{{ work.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h6 class="card-title">{{ work.title }}</h6>
+            <p class="card-text">{{ work.description|truncatewords:15 }}</p>
+            <a href="{% url 'accounts:edit_work' work.pk %}" class="btn btn-sm btn-warning">تعديل</a>
+            <a href="{% url 'accounts:delete_work' work.pk %}" class="btn btn-sm btn-danger"> حذف</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>لا توجد أعمال مضافة.</p>
+    {% endfor %}
+  </div>
+
+  <hr>
+
+  <h5 class="text-success"> الشهادات</h5>
+  <div class="row">
+    {% for cert in certificates %}
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm p-3">
+          <h6>{{ cert.title }}</h6>
+          <p><strong>الجهة:</strong> {{ cert.issuer }}</p>
+          <p><strong>تاريخ:</strong> {{ cert.issued_at }}</p>
+          {% if cert.file %}
+            <a href="{{ cert.file.url }}" target="_blank" class="btn btn-sm btn-info"> عرض الشهادة</a>
+          {% endif %}
+          <div class="mt-2">
+            <a href="{% url 'accounts:edit_certificate' cert.pk %}" class="btn btn-sm btn-warning"> تعديل</a>
+            <a href="{% url 'accounts:delete_certificate' cert.pk %}" class="btn btn-sm btn-danger"> حذف</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>لا توجد شهادات مضافة.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

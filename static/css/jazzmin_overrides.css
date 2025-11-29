@@ -1,0 +1,70 @@
+.bg-wareef {
+    background-color: #A5C93B !important;  
+    transition: background 0.5s ease, transform 0.4s ease;
+}
+.bg-wareef:hover {
+    background-color: #5E2C4B !important;
+    color: #fff !important;
+    transform: scale(1.02);
+}
+
+.btn-wareef-primary {
+    background-color: #5E2C4B !important;
+    border-color: #A5C93B !important;
+    color: #fff !important;
+    transition: all 0.4s ease-in-out;
+}
+.btn-wareef-primary:hover {
+    background-color: #A5C93B !important;
+    border-color: #5E2C4B !important;
+    color: #5E2C4B !important;
+    transform: scale(1.08) rotate(-1deg);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.sidebar-dark-wareef {
+    background-color: #5E2C4B !important; 
+    transition: background 0.4s ease;
+}
+.sidebar-dark-wareef:hover {
+    background-color: #A5C93B !important;
+    color: #fff !important;
+}
+
+h1 {
+    color: #5E2C4B !important;
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+h1::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: #A5C93B;
+    transition: width 0.5s ease;
+}
+h1:hover::after {
+    width: 100%;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.btn-wareef-primary:active {
+    animation: pulse 0.5s;
+}
